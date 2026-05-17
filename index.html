@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta CNPJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 6.75A2.75 2.75 0 0 1 6.75 4h10.5A2.75 2.75 0 0 1 20 6.75v10.5A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25V6.75Zm2.75-1.25c-.69 0-1.25.56-1.25 1.25v10.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25V6.75c0-.69-.56-1.25-1.25-1.25H6.75Zm2.5 3.25a.75.75 0 0 1 .75-.75h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1-.75-.75Z"/></svg>
+        </span>
+        <span>
+          <strong>Consulta CNPJ</strong>
+          <small>consulta rápida com histórico local</small>
+        </span>
+      </a>
+
+      <nav class="top-actions" aria-label="Ações rápidas">
+        <button class="icon-button" id="themeBtn" type="button" title="Alternar tema">
+          <svg viewBox="0 0 24 24"><path d="M12 2.75a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0V3.5a.75.75 0 0 1 .75-.75Zm6.54 2.71a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 0 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0ZM21.25 12a.75.75 0 0 1-.75.75h-1.25a.75.75 0 0 1 0-1.5h1.25a.75.75 0 0 1 .75.75Zm-2.71 6.54a.75.75 0 0 1-1.06 0l-.88-.88a.75.75 0 0 1 1.06-1.06l.88.88a.75.75 0 0 1 0 1.06ZM12 18.5a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0v-1.25A.75.75 0 0 1 12 18.5Zm-5.6-1.9a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 0 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0ZM5.5 12a.75.75 0 0 1-.75.75H3.5a.75.75 0 0 1 0-1.5h1.25A.75.75 0 0 1 5.5 12Zm.9-5.6a.75.75 0 0 1-1.06 1.06l-.88-.88a.75.75 0 1 1 1.06-1.06l.88.88ZM12 7.25a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5Z"/></svg>
+          <span>Tema</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-grid">
+      <section class="hero-card compact-panel" id="consulta">
+        <div class="hero-copy">
+          <div class="clean-title-row">
+            <div>
+              <h1>Consulta CNPJ</h1>
+              <p class="hero-subtitle">Digite ou cole um CNPJ para consultar os dados cadastrais.</p>
+            </div>
+          </div>
+
+          <div class="search-box clean-search-box">
+            <div class="input-wrap">
+              <label for="cnpjInput">CNPJ</label>
+              <div class="input-control">
+                <span class="input-emoji">🔎</span>
+                <input id="cnpjInput" type="text" maxlength="18" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off" />
+                <button id="clearInputBtn" type="button" class="clear-field" title="Limpar campo">×</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" id="consultBtn" type="button">
+                <svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 0 1 5.18 10.43l3.44 3.44a.75.75 0 1 1-1.06 1.06l-3.44-3.44A6.5 6.5 0 1 1 10.5 4Zm0 1.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+                Consultar
+              </button>
+              <button class="btn btn-soft" id="pasteBtn" type="button">📋 Colar e consultar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="result-area">
+          <section class="state-card" id="emptyState">
+            <span class="state-icon neutral">📄</span>
+            <h3>Nenhuma consulta realizada</h3>
+            <p>Informe um CNPJ acima ou clique em um item do histórico.</p>
+          </section>
+
+          <section class="state-card hidden" id="loadingState">
+            <div class="skeleton-header"><span></span><div><b></b><em></em></div></div>
+            <div class="skeleton-grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </section>
+
+          <section class="state-card error hidden" id="errorState">
+            <span class="state-icon danger">⚠️</span>
+            <h3>Não foi possível concluir</h3>
+            <p id="errorMessage">Ocorreu um erro ao consultar.</p>
+          </section>
+
+          <section class="result-card hidden" id="resultCard">
+            <div class="result-head">
+              <div>
+                <span class="pill" id="sourceBadge">Resultado</span>
+                <h2 id="companyName">--</h2>
+                <p id="companySubtitle">--</p>
+              </div>
+              <div class="result-actions">
+                <span class="status-badge" id="statusBadge">--</span>
+                <button class="small-action" id="copyBtn" type="button">📌 Copiar resumo</button>
+              </div>
+            </div>
+            <div class="data-grid">
+              <article class="data-card"><span>CNPJ</span><strong id="cnpjValue">--</strong></article>
+              <article class="data-card"><span>Nome fantasia</span><strong id="fantasyName">--</strong></article>
+              <article class="data-card"><span>Situação</span><strong id="statusValue">--</strong></article>
+              <article class="data-card"><span>CNAE principal</span><strong id="cnaeValue">--</strong></article>
+              <article class="data-card"><span>Telefone</span><strong id="phoneValue">--</strong></article>
+              <article class="data-card"><span>E-mail</span><strong id="emailValue">--</strong></article>
+              <article class="data-card wide"><span>Endereço</span><strong id="addressValue">--</strong></article>
+              <article class="data-card"><span>Município / UF</span><strong id="cityUfValue">--</strong></article>
+              <article class="data-card wide"><span>Inscrições estaduais</span><strong id="stateRegsValue">--</strong></article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="history-panel compact-panel">
+          <div class="history-head">
+            <span class="round-icon small">🕘</span>
+            <div>
+              <h2>Histórico local</h2>
+              <p id="cacheStatus">Nenhuma consulta salva.</p>
+            </div>
+          </div>
+          <div class="history-toolbar">
+            <input id="historySearch" type="search" placeholder="Filtrar por nome ou CNPJ...">
+            <button id="clearHistorySearchBtn" type="button">Limpar filtro</button>
+          </div>
+          <div class="history-subactions">
+            <button id="deleteHistoryBtn" type="button">Apagar histórico</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="developer-footer">
+      <span>Desenvolvido por <strong>Hagliberto Alves de Oliveira</strong></span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
